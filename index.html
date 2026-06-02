@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Le Bagôt</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --parchment: #F4EFE8;
+    --crimson: #8B1A1A;
+    --crimson-light: #B22222;
+    --dark: #1C1410;
+    --mid: #5C4A3A;
+    --light-text: #8A7060;
+    --border: rgba(139,26,26,0.2);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background: var(--parchment);
+    color: var(--dark);
+    overflow-x: hidden;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 3rem 2rem;
+    position: relative;
+    background: var(--parchment);
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--crimson), transparent);
+  }
+  .hero-bar { width: 3px; height: 60px; background: var(--crimson); margin: 0 auto 2rem; opacity: 0.8; }
+  .hero-name {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 300;
+    font-size: clamp(2.5rem, 10vw, 5rem);
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--crimson);
+  }
+  .hero-name .bold { font-weight: 600; }
+  .hero-tagline {
+    font-family: 'Crimson Text', serif;
+    font-style: italic;
+    font-size: 1.2rem;
+    color: var(--light-text);
+    margin-top: 1rem;
+  }
+  .hero-divider {
+    display: flex; align-items: center; gap: 1rem;
+    margin: 2.5rem auto;
+    width: min(320px, 80%);
+  }
+  .hero-divider::before, .hero-divider::after {
+    content: ''; flex: 1; height: 1px; background: var(--border);
+  }
+  .hero-divider span { color: var(--crimson); font-size: 1.2rem; }
+  .scroll-cta {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.7rem; font-weight: 500;
+    letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--light-text);
+    animation: fade-bob 2s ease-in-out infinite;
+  }
+  @keyframes fade-bob {
+    0%,100% { opacity:0.5; transform:translateY(0); }
+    50% { opacity:1; transform:translateY(5px); }
+  }
+
+  /* NAV */
+  nav {
+    background: #2A1F17;
+    position: sticky; top: 0; z-index: 100;
+    display: flex; overflow-x: auto; scrollbar-width: none;
+    justify-content: center;
+  }
+  nav::-webkit-scrollbar { display: none; }
+  nav button {
+    background: none; border: none;
+    color: rgba(244,239,232,0.55);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.65rem; font-weight: 600;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    padding: 1.1rem 1rem; cursor: pointer; white-space: nowrap;
+    transition: color 0.2s;
+    border-bottom: 2px solid transparent;
+  }
+  nav button.active, nav button:hover {
+    color: #F4EFE8;
+    border-bottom-color: var(--crimson-light);
+  }
+
+  /* MENU */
+  .menu-wrapper {
+    max-width: 780px; margin: 0 auto;
+    padding: 1rem 1rem 4rem;
+  }
+  .menu-section { margin-top: 3.5rem; }
+
+  .section-header { text-align: center; margin-bottom: 2rem; position: relative; }
+  .section-header::before {
+    content: ''; display: block; height: 1px;
+    background: linear-gradient(to right, transparent, var(--border), transparent);
+    margin-bottom: 1.5rem;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic; font-size: 2.5rem;
+    color: var(--crimson); font-weight: 400;
+  }
+  .section-desc {
+    font-size: 0.75rem; font-weight: 300;
+    letter-spacing: 0.08em; color: var(--light-text);
+    margin-top: 0.4rem; font-style: italic;
+  }
+
+  /* CARD */
+  .menu-card {
+    background: rgba(255,255,255,0.5);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 1rem;
+  }
+  .card-category {
+    background: rgba(139,26,26,0.06);
+    padding: 0.6rem 1.2rem;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.65rem; font-weight: 700;
+    letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--crimson);
+    border-bottom: 1px solid var(--border);
+  }
+  .card-sub {
+    padding: 0.5rem 1.2rem 0.2rem;
+    font-size: 0.72rem; font-style: italic;
+    color: var(--light-text); font-family: 'Crimson Text', serif;
+  }
+
+  /* MENU ITEM */
+  .menu-item {
+    display: flex; align-items: center; gap: 0.9rem;
+    padding: 0.9rem 1.2rem;
+    border-bottom: 1px solid rgba(139,26,26,0.07);
+    transition: background 0.2s;
+  }
+  .menu-item:last-child { border-bottom: none; }
+  .menu-item:hover { background: rgba(139,26,26,0.03); }
+
+  .item-img {
+    width: 72px; height: 62px;
+    object-fit: cover;
+    border-radius: 3px;
+    flex-shrink: 0;
+    border: 1px solid var(--border);
+    background: #e8e0d4;
+  }
+  .item-img-placeholder {
+    width: 72px; height: 62px;
+    border-radius: 3px; flex-shrink: 0;
+    border: 1px solid var(--border);
+    background: linear-gradient(135deg, #ede5d8, #ddd4c4);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem;
+  }
+
+  .item-info { flex: 1; min-width: 0; }
+  .item-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600; font-size: 1.05rem;
+    color: var(--dark); line-height: 1.2;
+  }
+  .item-tag {
+    font-size: 0.65rem; font-weight: 500;
+    color: var(--crimson); letter-spacing: 0.05em; opacity: 0.75;
+  }
+  .item-desc {
+    font-size: 0.73rem; color: var(--light-text);
+    margin-top: 0.2rem; line-height: 1.5;
+    font-family: 'Crimson Text', serif; font-style: italic;
+  }
+  .item-right {
+    display: flex; flex-direction: column;
+    align-items: flex-end; gap: 0.4rem; flex-shrink: 0;
+  }
+  .item-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 700; font-size: 1.1rem; color: var(--dark);
+  }
+  .add-btn {
+    width: 30px; height: 30px; border-radius: 50%;
+    border: 1.5px solid var(--crimson);
+    background: transparent; color: var(--crimson);
+    font-size: 1.2rem; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s; line-height: 1; flex-shrink: 0;
+  }
+  .add-btn:hover { background: var(--crimson); color: white; }
+
+  /* WINE */
+  .wine-header {
+    display: flex; padding: 0.4rem 1.2rem;
+    font-size: 0.6rem; font-weight: 600;
+    letter-spacing: 0.2em; color: var(--crimson);
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--border);
+    background: rgba(139,26,26,0.04);
+  }
+  .wine-header span:first-child { flex: 1; }
+  .wh-cell { min-width: 52px; text-align: right; }
+  .wine-item {
+    display: flex; align-items: center; gap: 0.8rem;
+    padding: 0.9rem 1.2rem;
+    border-bottom: 1px solid rgba(139,26,26,0.07);
+  }
+  .wine-name {
+    flex: 1;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600; font-size: 1.05rem;
+  }
+  .wine-prices { display: flex; gap: 1rem; font-family: 'Cormorant Garamond', serif; font-size: 0.95rem; color: var(--mid); }
+  .wine-price-cell { min-width: 52px; text-align: right; }
+  .wine-add-row { display: flex; gap: 0.4rem; padding: 0.4rem 0.9rem; border-bottom: 1px solid rgba(139,26,26,0.07); }
+  .wine-add-row:last-child { border-bottom: none; }
+  .wine-add-btn {
+    background: transparent; border: 1px solid var(--border);
+    color: var(--mid); font-family: 'Montserrat', sans-serif;
+    font-size: 0.6rem; font-weight: 600; letter-spacing: 0.1em;
+    padding: 0.25rem 0.6rem; cursor: pointer;
+    transition: all 0.2s; text-transform: uppercase; white-space: nowrap;
+  }
+  .wine-add-btn:hover { background: var(--crimson); border-color: var(--crimson); color: white; }
+
+  /* CART FAB */
+  .cart-float { position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 200; }
+  .cart-fab {
+    width: 58px; height: 58px; border-radius: 50%;
+    border: none; background: var(--crimson); color: white;
+    font-size: 1.4rem; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 20px rgba(139,26,26,0.45);
+    transition: transform 0.2s; position: relative;
+  }
+  .cart-fab:hover { transform: scale(1.06); }
+  .cart-count {
+    position: absolute; top: -3px; right: -3px;
+    background: var(--dark); color: white;
+    width: 20px; height: 20px; border-radius: 50%;
+    font-size: 0.7rem; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Montserrat', sans-serif;
+  }
+
+  /* CART DRAWER */
+  .cart-overlay {
+    position: fixed; inset: 0;
+    background: rgba(28,20,16,0.65);
+    z-index: 300; opacity: 0; pointer-events: none;
+    transition: opacity 0.3s; backdrop-filter: blur(2px);
+  }
+  .cart-overlay.open { opacity: 1; pointer-events: all; }
+  .cart-drawer {
+    position: fixed; right: -100%; top: 0; bottom: 0;
+    width: min(400px, 100vw);
+    background: var(--parchment);
+    border-left: 1px solid var(--border);
+    z-index: 400; display: flex; flex-direction: column;
+    transition: right 0.35s cubic-bezier(0.4,0,0.2,1);
+  }
+  .cart-drawer.open { right: 0; }
+  .cart-header {
+    background: #2A1F17; padding: 1.2rem 1.5rem;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .cart-header h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic; font-size: 1.8rem;
+    color: var(--parchment); font-weight: 400;
+  }
+  .close-btn {
+    background: none; border: none;
+    color: rgba(244,239,232,0.6); font-size: 1.4rem;
+    cursor: pointer; line-height: 1; transition: color 0.2s;
+  }
+  .close-btn:hover { color: var(--parchment); }
+  .cart-body { flex: 1; overflow-y: auto; padding: 1.5rem; }
+  .cart-empty { text-align: center; padding: 4rem 1rem; color: var(--light-text); }
+  .cart-empty .e-icon { font-size: 2.5rem; margin-bottom: 1rem; opacity: 0.5; }
+  .cart-empty p { font-family: 'Crimson Text', serif; font-style: italic; font-size: 1.1rem; }
+  .cart-item {
+    display: flex; align-items: flex-start; gap: 1rem;
+    padding: 0.9rem 0; border-bottom: 1px solid rgba(139,26,26,0.1);
+  }
+  .ci-info { flex: 1; }
+  .ci-name { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 1rem; color: var(--dark); }
+  .ci-price { font-size: 0.8rem; color: var(--crimson); margin-top: 0.15rem; font-family: 'Crimson Text', serif; }
+  .ci-qty { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.4rem; }
+  .qty-btn {
+    width: 24px; height: 24px; border-radius: 50%;
+    border: 1px solid var(--border); background: transparent;
+    color: var(--crimson); font-size: 1rem; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.15s; line-height: 1;
+  }
+  .qty-btn:hover { background: var(--crimson); color: white; border-color: var(--crimson); }
+  .qty-val { font-family: 'Cormorant Garamond', serif; font-size: 1rem; font-weight: 600; min-width: 18px; text-align: center; }
+  .ci-subtotal { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; font-weight: 700; align-self: center; }
+
+  .notes-section { margin-top: 1.5rem; padding-top: 1.2rem; border-top: 1px solid var(--border); }
+  .field-label {
+    font-family: 'Montserrat', sans-serif; font-size: 0.62rem;
+    font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--light-text); margin-bottom: 0.5rem; display: block;
+  }
+  textarea {
+    width: 100%; background: rgba(255,255,255,0.6);
+    border: 1px solid var(--border); color: var(--dark);
+    padding: 0.7rem 0.9rem;
+    font-family: 'Crimson Text', serif; font-style: italic; font-size: 0.95rem;
+    outline: none; transition: border-color 0.2s; resize: none; height: 75px; border-radius: 2px;
+  }
+  textarea:focus { border-color: var(--crimson); }
+  textarea::placeholder { color: var(--light-text); }
+
+  .cart-footer {
+    padding: 1.2rem 1.5rem;
+    border-top: 1px solid var(--border);
+    background: rgba(255,255,255,0.4);
+  }
+  .cart-total-row {
+    display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 1rem;
+  }
+  .cart-total-row span:first-child {
+    font-family: 'Montserrat', sans-serif; font-size: 0.65rem;
+    font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--light-text);
+  }
+  .cart-total-row span:last-child {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 700; color: var(--dark);
+  }
+  .wa-btn {
+    width: 100%; background: #25D366; border: none; color: white;
+    padding: 0.95rem; font-family: 'Montserrat', sans-serif;
+    font-weight: 600; font-size: 0.8rem; letter-spacing: 0.15em;
+    text-transform: uppercase; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 0.6rem;
+    transition: background 0.2s; border-radius: 2px;
+  }
+  .wa-btn:hover { background: #20b858; }
+  .wa-btn svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+  /* FOOTER */
+  footer {
+    background: #2A1F17; padding: 3rem 1.5rem 2rem;
+    text-align: center;
+  }
+  .footer-name {
+    font-family: 'Cormorant Garamond', serif; font-style: italic;
+    font-size: 2rem; color: rgba(244,239,232,0.85); font-weight: 400; letter-spacing: 0.1em; margin-bottom: 0.3rem;
+  }
+  .footer-bar { width: 40px; height: 2px; background: var(--crimson-light); margin: 0.8rem auto 1.5rem; }
+  .footer-divider { border: none; border-top: 1px solid rgba(255,255,255,0.08); margin: 1.5rem 0; }
+  .powered { font-family: 'Montserrat', sans-serif; font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(244,239,232,0.25); }
+  .powered span { color: rgba(178,34,34,0.7); font-weight: 600; }
+
+  /* TOAST */
+  .toast {
+    position: fixed; bottom: 5.5rem; right: 1.5rem;
+    background: #2A1F17; color: var(--parchment);
+    padding: 0.6rem 1.1rem;
+    font-family: 'Crimson Text', serif; font-style: italic; font-size: 0.95rem;
+    z-index: 500;
+    transform: translateY(15px); opacity: 0;
+    transition: all 0.3s; pointer-events: none;
+    border-left: 3px solid var(--crimson); max-width: 230px;
+  }
+  .toast.show { transform: translateY(0); opacity: 1; }
+
+  @media (max-width: 520px) {
+    .two-col { grid-template-columns: 1fr !important; }
+    .menu-wrapper { padding: 1rem 0.75rem 4rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bar"></div>
+  <div class="hero-name">Le Ba<span class="bold">gôt</span></div>
+  <p class="hero-tagline">Baguettes · Plates · Burgers · Fine Wines</p>
+  <div class="hero-divider"><span>✦</span></div>
+  <p class="scroll-cta">▾ explore the menu ▾</p>
+</section>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <button class="active" onclick="navScrollTo('baguettes')">Baguettes</button>
+  <button onclick="navScrollTo('plates')">Plates</button>
+  <button onclick="navScrollTo('burgers')">Burgers</button>
+  <button onclick="navScrollTo('desserts')">Desserts</button>
+  <button onclick="navScrollTo('extras')">Extras</button>
+  <button onclick="navScrollTo('drinks')">Drinks</button>
+</nav>
+
+<div class="menu-wrapper">
+
+  <!-- BAGUETTES -->
+  <div class="menu-section" id="baguettes">
+    <div class="section-header">
+      <div class="section-title">Baguette Options</div>
+      <p class="section-desc">Savor your choice in a baguette infused with our special sauce, complemented by crispy french fries tucked inside</p>
+    </div>
+    <div class="menu-card">
+      <div class="card-category">Baguette Options</div>
+
+      <div class="menu-item">
+        <img class="item-img" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=150&h=120&fit=crop&auto=format" alt="Beef Filet Baguette" onerror="this.style.display='none'">
+        <div class="item-info">
+          <div class="item-name">Beef Filet Baguette</div>
+          <div class="item-desc">Beef, Special Sauce, French Fries</div>
+        </div>
+        <div class="item-right">
+          <div class="item-price">$11.00</div>
+          <button class="add-btn" onclick="add('Beef Filet Baguette',11)">+</button>
+        </div>
+      </div>
+
+      <div class="menu-item">
+        <img class="item-img" src="https://images.unsplash.com/photo-1606755962773-d324e0a13086?w=150&h=120&fit=crop&auto=format" alt="Chicken Breast Baguette" onerror="this.style.display='none'">
+        <div class="item-info">
+          <div class="item-name">Chicken Breast Baguette</div>
+          <div class="item-desc">Chicken Breast, Special Sauce, French Fries</div>
+        </div>
+        <div class="item-right">
+          <div class="item-price">$9.00</div>
+          <button class="add-btn" onclick="add('Chicken Breast Baguette',9)">+</button>
+        </div>
+      </div>
+
+      <div class="menu-item">
+        <img class="item-img" src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=150&h=120&fit=crop&auto=format" alt="Salmon Filet Baguette" onerror="this.style.display='none'">
+        <div class="item-info">
+          <div class="item-name">Salmon Filet Baguette</div>
+          <div class="item-desc">Salmon Filet, Special Sauce, French Fries</div>
+        </div>
+        <div class="item-right">
+          <div class="item-price">$13.00</div>
+          <button class="add-btn" onclick="add('Salmon Filet Baguette',13)">+</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PLATES -->
+  <div class="menu-section" id="plates">
+    <div class="section-header">
+      <div class="section-title">Plate Options</div>
+      <p class="section-desc">Select your protein to enjoy our special sauce alongside french fries, a side salad, and a baguette</p>
+    </div>
+    <div class="menu-card">
+      <div class="card-category">Plate Options</div>
+
+      <div class="menu-item">
+        <img class="item-img" src="https://images.unsplash.com/photo-1544025162-d76694265947?w=150&h=120&fit=crop&auto=format" alt="Beef Filet Plate" onerror="this.style.display='none'">
+        <div class="item-info">
+          <div class="item-name">Beef Filet Plate</div>
+          <div class="item-desc">Beef, Special Sauce, French Fries, Salad, Baguette</div>
+        </div>
+        <div class="item-right">
+          <div class="item-price">$17.50</div>
+          <button class="add-btn" onclick="add('Beef Filet Plate',17.5)">+</button>
+        </div>
+      </div>
+
+      <div class="menu-item">
+        <img class="item-img" src="https://images.unsplash.com/photo-1532550907401-a500c9a57435?w=150&h=120&fit=crop&auto=format" alt="Chicken Breast Plate" onerror="this.style.display='none'">
+        <div class="item-info">
+          <div class="item-name">Chicken Breast Plate</div>
+          <div class="item-desc">Chicken Breast, Special Sauce, French Fries, Salad, Baguette</div>
+        </div>
+        <div class="item-right">
+          <div class="item-price">$15.00</div>
+          <button class="add-btn" onclick="add('Chicken Breast Plate',15)">+</button>
+        </div>
+      </div>
+
+      <div class="menu-item">
+        <img class="item-img" src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=150&h=120&fit=crop&auto=format" alt="Salmon Filet Plate" onerror="this.style.display='none'">
+        <div class="item-info">
+          <div class="item-name">Salmon Filet Plate</div>
+          <div class="item-desc">Salmon Filet, Special Sauce, Baked Potatoes, Salad, Baguette</div>
+        </div>
+        <div class="item-right">
+          <div class="item-price">$23.00</div>
+          <button class="add-btn" onclick="add('Salmon Filet Plate',23)">+</button>
+        </div>
+      </div>
+
+      <div class="menu-item">
+        <img class="item-img" src="https://images.unsplash.com/photo-1558030006-450675393462?w=150&h=120&fit=crop&auto=format" alt="Prime Ribeye Wagyu Steak" onerror="this.style.display='none'">
+        <div class="item-info">
+          <div class="item-name">Prime Ribeye Wagyu Steak (mb5+)</div>
+          <div class="item-desc">Beef, Mashed Potato, White Bread, Salad, Pepper Sauce</div>
+        </div>
+        <div class="item-right">
+          <div class="item-price">$35.00</div>
+          <button class="add-btn" onclick="add('Prime Ribeye Wagyu Steak',35)">+</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BURGERS -->
+  <div class="menu-section" id="burgers">
+    <div class="section-header">
+      <div class="section-title">Burgers</div>
+    </div>
+    <div class="menu-card">
+      <div class="card-category">Burgers</div>
+
+      <div class="menu-item">
+        <img class="item-img" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=150&h=120&fit=crop&auto=format" alt="Classic Burger" onerror="this.style.display='none'">
+        <div class="item-info">
+          <div class="item-name">Classic Burger</div>
+          <div class="item-desc">Double Beef Patty, Special Sauce, Cheddar Cheese, Iceberg</div>
+        </div>
+        <div class="item-right">
+          <div class="item-price">$10.00</div>
+          <button class="add-btn" onclick="add('Classic Burger',10)">+</button>
+        </div>
+      </div>
+
+      <div class="menu-item">
+        <img class="item-img" src="https://images.unsplash.com/photo-1550547660-d9450f859349?w=150&h=120&fit=crop&auto=format" alt="Classic Burger Meal" onerror="this.style.display='none'">
+        <div class="item-info">
+          <div class="item-name">Classic Burger Meal</div>
+          <div class="item-desc">Double Beef Patty, Special Sauce, Cheddar Cheese, Iceberg, Fries, Salade</div>
+        </div>
+        <div class="item-right">
+          <div class="item-price">$14.00</div>
+          <button class="add-btn" onclick="add('Classic Burger Meal',14)">+</button>
+        </div>
+      </div>
+
+      <div class="menu-item">
+        <img class="item-img" src="https://images.unsplash.com/photo-1596956470007-2bf6095e7e16?w=150&h=120&fit=crop&auto=format" alt="Mighty Chicken" onerror="this.style.display='none'">
+        <div class="item-info">
+          <div class="item-name">Mighty Chicken</div>
+          <div class="item-desc">Special Sauce, Chicken Breast, Mozzarella, Cheddar Cheese, Iceberg</div>
+        </div>
+        <div class="item-right">
+          <div class="item-price">$9.00</div>
+          <button class="add-btn" onclick="add('Mighty Chicken',9)">+</button>
+        </div>
+      </div>
+
+      <div class="menu-item">
+        <img class="item-img" src="https://images.unsplash.com/photo-1601004890657-6e6ec006b7d6?w=150&h=120&fit=crop&auto=format" alt="Mighty Chicken Meal" onerror="this.style.display='none'">
+        <div class="item-info">
+          <div class="item-name">Mighty Chicken Meal</div>
+          <div class="item-desc">Chicken Breast, Mozzarella, Cheddar Cheese, Iceberg, French Fries, Salad</div>
+        </div>
+        <div class="item-right">
+          <div class="item-price">$13.00</div>
+          <button class="add-btn" onclick="add('Mighty Chicken Meal',13)">+</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DESSERTS -->
+  <div class="menu-section" id="desserts">
+    <div class="section-header">
+      <div class="section-title">Desserts</div>
+    </div>
+    <div class="menu-card">
+      <div class="card-category">Desserts</div>
+      <div class="card-sub">Served for 2 people</div>
+
+      <div class="menu-item">
+        <img class="item-img" src="https://images.unsplash.com/photo-1484723091739-30a097e8f929?w=150&h=120&fit=crop&auto=format" alt="Pain Perdu" onerror="this.style.display='none'">
+        <div class="item-info">
+          <div class="item-name">Pain Perdu</div>
+          <div class="item-tag">For 2</div>
+        </div>
+        <div class="item-right">
+          <div class="item-price">$10.00</div>
+          <button class="add-btn" onclick="add('Pain Perdu (for 2)',10)">+</button>
+        </div>
+      </div>
+
+      <div class="menu-item">
+        <img class="item-img" src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=150&h=120&fit=crop&auto=format" alt="Fondant" onerror="this.style.display='none'">
+        <div class="item-info">
+          <div class="item-name">Fondant</div>
+          <div class="item-tag">For 2</div>
+        </div>
+        <div class="item-right">
+          <div class="item-price">$10.00</div>
+          <button class="add-btn" onclick="add('Fondant (for 2)',10)">+</button>
+        </div>
+      </div>
+
+      <div class="menu-item">
+        <img class="item-img" src="https://images.unsplash.com/photo-1551024601-bec78aea704b?w=150&h=120&fit=crop&auto=format" alt="Saint Sebastian" onerror="this.style.display='none'">
+        <div class="item-info">
+          <div class="item-name">Saint Sebastian</div>
+          <div class="item-tag">For 2</div>
+        </div>
+        <div class="item-right">
+          <div class="item-price">$10.00</div>
+          <button class="add-btn" onclick="add('Saint Sebastian (for 2)',10)">+</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EXTRAS -->
+  <div class="menu-section" id="extras">
+    <div class="section-header">
+      <div class="section-title">Extras & Sides</div>
+    </div>
+
+    <div class="menu-card" style="margin-bottom:0.75rem">
+      <div class="card-category">Extra Portion</div>
+      <div class="menu-item">
+        <img class="item-img" src="https://images.unsplash.com/photo-1532550907401-a500c9a57435?w=150&h=120&fit=crop&auto=format" alt="Chicken" onerror="this.style.display='none'">
+        <div class="item-info"><div class="item-name">Extra Chicken</div></div>
+        <div class="item-right"><div class="item-price">$8.00</div><button class="add-btn" onclick="add('Extra Chicken',8)">+</button></div>
+      </div>
+      <div class="menu-item">
+        <img class="item-img" src="https://images.unsplash.com/photo-1544025162-d76694265947?w=150&h=120&fit=crop&auto=format" alt="Meat" onerror="this.style.display='none'">
+        <div class="item-info"><div class="item-name">Extra Meat</div></div>
+        <div class="item-right"><div class="item-price">$10.00</div><button class="add-btn" onclick="add('Extra Meat',10)">+</button></div>
+      </div>
+      <div class="menu-item">
+        <img class="item-img" src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=150&h=120&fit=crop&auto=format" alt="Salmon" onerror="this.style.display='none'">
+        <div class="item-info"><div class="item-name">Extra Salmon</div></div>
+        <div class="item-right"><div class="item-price">$13.00</div><button class="add-btn" onclick="add('Extra Salmon',13)">+</button></div>
+      </div>
+    </div>
+
+    <div class="menu-card" style="margin-bottom:0.75rem">
+      <div class="card-category">Sides</div>
+      <div class="menu-item">
+        <img class="item-img" src="https://images.unsplash.com/photo-1576107232684-1279f390859f?w=150&h=120&fit=crop&auto=format" alt="French Fries" onerror="this.style.display='none'">
+        <div class="item-info"><div class="item-name">French Fries</div></div>
+        <div class="item-right"><div class="item-price">$3.50</div><button class="add-btn" onclick="add('French Fries',3.5)">+</button></div>
+      </div>
+    </div>
+
+    <div class="menu-card">
+      <div class="card-category">Add Ons</div>
+      <div class="menu-item">
+        <img class="item-img" src="https://images.unsplash.com/photo-1567206563114-c179bced0282?w=150&h=120&fit=crop&auto=format" alt="Vanilla" onerror="this.style.display='none'">
+        <div class="item-info"><div class="item-name">Extra Scoop Vanille</div></div>
+        <div class="item-right"><div class="item-price">$3.00</div><button class="add-btn" onclick="add('Extra Scoop Vanille',3)">+</button></div>
+      </div>
+      <div class="menu-item">
+        <div class="item-img-placeholder">🥖</div>
+        <div class="item-info"><div class="item-name">Extra Bread</div></div>
+        <div class="item-right"><div class="item-price">$0.75</div><button class="add-btn" onclick="add('Extra Bread',0.75)">+</button></div>
+      </div>
+      <div class="menu-item">
+        <div class="item-img-placeholder">🥣</div>
+        <div class="item-info"><div class="item-name">Extra Sauce</div></div>
+        <div class="item-right"><div class="item-price">$1.00</div><button class="add-btn" onclick="add('Extra Sauce',1)">+</button></div>
+      </div>
+      <div class="menu-item">
+        <img class="item-img" src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=150&h=120&fit=crop&auto=format" alt="Salad" onerror="this.style.display='none'">
+        <div class="item-info"><div class="item-name">Extra Salad</div></div>
+        <div class="item-right"><div class="item-price">$2.00</div><button class="add-btn" onclick="add('Extra Salad',2)">+</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DRINKS & WINE -->
+  <div class="menu-section" id="drinks">
+    <div class="section-header">
+      <div class="section-title">Drinks & Wine</div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.75rem; margin-bottom:0.75rem;" class="two-col">
+      <div class="menu-card" style="margin-bottom:0">
+        <div class="card-category">Drinks</div>
+        <div class="menu-item">
+          <img class="item-img" src="https://images.unsplash.com/photo-1548839140-29a749e1cf4d?w=150&h=120&fit=crop&auto=format" alt="Water" onerror="this.style.display='none'">
+          <div class="item-info"><div class="item-name">Water</div></div>
+          <div class="item-right"><div class="item-price">$1.00</div><button class="add-btn" onclick="add('Water',1)">+</button></div>
+        </div>
+        <div class="menu-item">
+          <div class="item-img-placeholder">💧</div>
+          <div class="item-info"><div class="item-name">Sparkling Water</div></div>
+          <div class="item-right"><div class="item-price">$2.50</div><button class="add-btn" onclick="add('Sparkling Water',2.5)">+</button></div>
+        </div>
+        <div class="menu-item">
+          <img class="item-img" src="https://images.unsplash.com/photo-1622483767028-3f66f32aef97?w=150&h=120&fit=crop&auto=format" alt="Soft Drink" onerror="this.style.display='none'">
+          <div class="item-info"><div class="item-name">Soft Drink</div></div>
+          <div class="item-right"><div class="item-price">$2.00</div><button class="add-btn" onclick="add('Soft Drink',2)">+</button></div>
+        </div>
+        <div class="menu-item">
+          <img class="item-img" src="https://images.unsplash.com/photo-1608270586620-248524c67de9?w=150&h=120&fit=crop&auto=format" alt="Beer" onerror="this.style.display='none'">
+          <div class="item-info"><div class="item-name">Beer</div></div>
+          <div class="item-right"><div class="item-price">$3.50</div><button class="add-btn" onclick="add('Beer',3.5)">+</button></div>
+        </div>
+      </div>
+
+      <div class="menu-card" style="margin-bottom:0">
+        <div class="wine-header">
+          <span>Wine</span>
+          <span class="wh-cell">Glass</span>
+          <span class="wh-cell">Bottle</span>
+        </div>
+        <div class="wine-item">
+          <div class="wine-name">KSARA Wine</div>
+          <div class="wine-prices">
+            <div class="wine-price-cell">$3.50</div>
+            <div class="wine-price-cell">$17.00</div>
+          </div>
+        </div>
+        <div class="wine-add-row">
+          <button class="wine-add-btn" onclick="add('KSARA Wine (Glass)',3.5)">+ Glass</button>
+          <button class="wine-add-btn" onclick="add('KSARA Wine (Bottle)',17)">+ Bottle</button>
+        </div>
+        <div class="wine-item">
+          <div class="wine-name">IXSIR Wine</div>
+          <div class="wine-prices">
+            <div class="wine-price-cell" style="opacity:0.3">—</div>
+            <div class="wine-price-cell">$27.00</div>
+          </div>
+        </div>
+        <div class="wine-add-row">
+          <button class="wine-add-btn" onclick="add('IXSIR Wine (Bottle)',27)">+ Bottle</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end menu-wrapper -->
+
+<footer>
+  <div class="footer-name">Le Bagôt</div>
+  <div class="footer-bar"></div>
+  <hr class="footer-divider">
+  <div class="powered">Powered by <span>gbf-services</span></div>
+</footer>
+
+<!-- CART FAB -->
+<div class="cart-float">
+  <button class="cart-fab" onclick="openCart()">
+    🛒
+    <span class="cart-count" id="cart-count" style="display:none">0</span>
+  </button>
+</div>
+
+<div class="toast" id="toast"></div>
+<div class="cart-overlay" id="cart-overlay" onclick="closeCart()"></div>
+
+<div class="cart-drawer" id="cart-drawer">
+  <div class="cart-header">
+    <h2>Your Order</h2>
+    <button class="close-btn" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-body">
+    <div id="cart-items-list"></div>
+    <div class="notes-section">
+      <label class="field-label">Special Notes</label>
+      <textarea id="order-notes" placeholder="Allergies, cooking preferences, no sauce…"></textarea>
+    </div>
+  </div>
+  <div class="cart-footer">
+    <div class="cart-total-row">
+      <span>Total</span>
+      <span id="cart-total-display">$0.00</span>
+    </div>
+    <button class="wa-btn" onclick="sendWhatsApp()">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Order via WhatsApp
+    </button>
+  </div>
+</div>
+
+<script>
+  let cart = [];
+
+  function fmt(n) { return '$' + n.toFixed(2); }
+
+  function add(name, price) {
+    const ex = cart.find(i => i.name === name);
+    if (ex) ex.qty++;
+    else cart.push({ name, price, qty: 1 });
+    updateUI();
+    showToast(name + ' added');
+  }
+
+  function changeQty(i, d) {
+    cart[i].qty += d;
+    if (cart[i].qty <= 0) cart.splice(i, 1);
+    updateUI();
+  }
+
+  function updateUI() {
+    const count = cart.reduce((s, i) => s + i.qty, 0);
+    const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+    const c = document.getElementById('cart-count');
+    if (count > 0) { c.style.display = 'flex'; c.textContent = count; }
+    else c.style.display = 'none';
+    document.getElementById('cart-total-display').textContent = fmt(total);
+    renderItems();
+  }
+
+  function renderItems() {
+    const el = document.getElementById('cart-items-list');
+    if (!cart.length) {
+      el.innerHTML = '<div class="cart-empty"><div class="e-icon">🛒</div><p>Your order is empty</p></div>';
+      return;
+    }
+    el.innerHTML = cart.map((item, i) => `
+      <div class="cart-item">
+        <div class="ci-info">
+          <div class="ci-name">${item.name}</div>
+          <div class="ci-price">${fmt(item.price)} each</div>
+          <div class="ci-qty">
+            <button class="qty-btn" onclick="changeQty(${i},-1)">−</button>
+            <span class="qty-val">${item.qty}</span>
+            <button class="qty-btn" onclick="changeQty(${i},1)">+</button>
+          </div>
+        </div>
+        <div class="ci-subtotal">${fmt(item.price * item.qty)}</div>
+      </div>
+    `).join('');
+  }
+
+  function openCart() {
+    document.getElementById('cart-overlay').classList.add('open');
+    document.getElementById('cart-drawer').classList.add('open');
+    renderItems();
+  }
+
+  function closeCart() {
+    document.getElementById('cart-overlay').classList.remove('open');
+    document.getElementById('cart-drawer').classList.remove('open');
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2000);
+  }
+
+  function sendWhatsApp() {
+    if (!cart.length) { showToast('Your cart is empty'); return; }
+    const notes = document.getElementById('order-notes').value.trim();
+    let msg = '🥖 *LE BAGÔT — ORDER*\n\n';
+    cart.forEach(i => { msg += `• ${i.name} × ${i.qty} — ${fmt(i.price * i.qty)}\n`; });
+    const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+    msg += `\n💰 *Total: ${fmt(total)}*`;
+    if (notes) msg += `\n\n📝 *Notes:* ${notes}`;
+    window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
+  }
+
+  // NAV — renamed to avoid conflict with window.scrollTo
+  function navScrollTo(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const navH = document.getElementById('main-nav').offsetHeight;
+    const top = el.getBoundingClientRect().top + window.pageYOffset - navH - 12;
+    window.scrollTo({ top, behavior: 'smooth' });
+  }
+
+  // Active nav highlight on scroll
+  const sections = ['baguettes','plates','burgers','desserts','extras','drinks'];
+  window.addEventListener('scroll', () => {
+    const navH = document.getElementById('main-nav').offsetHeight;
+    const btns = document.querySelectorAll('#main-nav button');
+    let current = 0;
+    sections.forEach((id, i) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (el.getBoundingClientRect().top <= navH + 40) current = i;
+    });
+    btns.forEach((b, i) => b.classList.toggle('active', i === current));
+  });
+
+  updateUI();
+</script>
+</body>
+</html>
